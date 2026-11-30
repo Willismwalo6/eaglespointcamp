@@ -3,7 +3,7 @@
   'use strict';
   var c = window.EPC || {};
   if (!c.url || !c.anonKey || c.url.indexOf('YOUR-') > -1 || c.anonKey.indexOf('YOUR-') > -1) return;
-  var HDR = { apikey: c.anonKey, Authorization: 'Bearer ' + c.anonKey };
+  var HDR = { apikey: c.anonKey }; if (c.anonKey.indexOf('sb_') !== 0) HDR.Authorization = 'Bearer ' + c.anonKey;
   function get(q) { return fetch(c.url + '/rest/v1/' + q, { headers: HDR, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
   function pub(b, p) { return c.url + '/storage/v1/object/public/' + b + '/' + encodeURIComponent(p); }
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
