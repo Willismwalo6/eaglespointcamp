@@ -87,7 +87,7 @@
     showLb(Math.max(0, lbList.indexOf(el))); $('.x', lb).focus();
   }
   function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.src = ''; if (lastFocus) lastFocus.focus(); }
-  $$('[data-lb]').forEach(function (el) { el.addEventListener('click', function () { openLb(el.getAttribute('data-lb'), el); }); });
+  document.addEventListener('click', function (e) { var el = e.target.closest ? e.target.closest('[data-lb]') : null; if (el) openLb(el.getAttribute('data-lb'), el); });
 
   var fbtns = $$('.filters button');
   fbtns.forEach(function (b) {
