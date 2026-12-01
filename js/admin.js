@@ -30,6 +30,13 @@
   function toInput(iso) { return new Date(new Date(iso).getTime() + EAT).toISOString().slice(0, 16); }
   function fromInput(v) { return new Date(v + ':00+03:00').toISOString(); }
   function fmt(iso) { return new Date(iso).toLocaleString('en-GB', { timeZone: 'Africa/Nairobi', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }); }
+  function errText(e) {
+    if (!e) return 'Unknown error';
+    if (typeof e === 'string') return e;
+    var p = [e.message, e.details, e.hint, e.code ? '(code ' + e.code + ')' : '', e.status ? '(status ' + e.status + ')' : ''].filter(Boolean).join(' ');
+    if (p) return p;
+    try { return JSON.stringify(e); } catch (x) { return String(e); }
+  }
   function nul(v) { v = (v || '').trim(); return v ? v : null; }
   function posterUrl(p) { return sb.storage.from('event-posters').getPublicUrl(p).data.publicUrl; }
   function galUrl(p) { return sb.storage.from('gallery').getPublicUrl(p).data.publicUrl; }
@@ -112,7 +119,7 @@
     Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-t') === t)); });
     clear(view); view.appendChild(h('p', { class: 'empty', text: 'Loading…' }));
     var f = { overview: renderOverview, events: renderEvents, gallery: renderGallery }[t];
-    f().catch(function (e) { clear(view); view.appendChild(h('p', { class: 'err', text: 'Something went wrong: ' + (e.message || e) })); });
+    f().catch(function (e) { clear(view); view.appendChild(h('p', { class: 'err', text: 'Something went wrong: ' + errText(e) })); });
   }
   function evStatus(e) {
     var n = Date.now(), s = new Date(e.starts_at).getTime(), en = new Date(e.ends_at).getTime();
@@ -212,7 +219,7 @@
         toast(ev ? 'Event updated' : 'Event created'); renderEvents();
       } catch (x) {
         if (newPath) sb.storage.from('event-posters').remove([newPath]);
-        err.textContent = 'Could not save: ' + (x.message || x); save.disabled = false; save.textContent = ev ? 'Save changes' : 'Create event';
+        err.textContent = 'Could not save: ' + errText(x); save.disabled = false; save.textContent = ev ? 'Save changes' : 'Create event';
       }
     } }, [
       h('label', { for: 'f-t', text: 'Event name' }), title,
@@ -258,7 +265,7 @@
           line.textContent = '✓ ' + list[i].name; done++;
         } catch (x) {
           if (p1) sb.storage.from('gallery').remove([p1, p2]);
-          line.textContent = '✗ ' + list[i].name + ': ' + (x.message || x);
+          line.textContent = '✗ ' + list[i].name + ': ' + errText(x);
         }
       }
       up.disabled = false;
