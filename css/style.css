@@ -424,3 +424,5 @@ body.home .burger{display:none}
 .ev-empty{margin:0;grid-column:1/-1}.ev-h{margin:56px 0 0;font-size:1.6rem}
 .ev-past .ev-card{opacity:.92}.ev-past .ev-poster img{filter:grayscale(.55);max-height:300px}
 .grid .g[data-cap=""]::after{display:none}
+@media (min-width:1061px) and (max-width:1360px){.nav{gap:clamp(10px,1.2vw,18px)}.nav a.nl{font-size:.78rem;letter-spacing:.04em}.nav .btn{padding:10px 12px;font-size:.74rem;letter-spacing:.06em}.logo small{display:none}}
+@media (min-width:1361px){.nav{gap:20px}.nav a.nl{letter-spacing:.05em}}
