@@ -387,13 +387,12 @@ body.has-cookie .fab{bottom:calc(clamp(14px,2.4vw,28px) + 0px)}
 /* Homepage: transparent horizontal nav on all screens (no hamburger) */
 body.home .burger{display:none}
 @media (max-width:1060px){
-  body.home .site-header{padding:14px 0 6px}
-  body.home .site-header .bar{flex-direction:column;align-items:flex-start;gap:10px}
-  body.home .nav{position:static;inset:auto;background:transparent;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding:0;opacity:1;visibility:visible;transform:none;width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none;z-index:auto}
-  body.home .nav::-webkit-scrollbar{display:none}
-  body.home .nav a.nl{font:600 .9rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 0;opacity:.92;flex:none}
-  body.home .nav .btn{margin:0;padding:10px 14px;font-size:.9rem;flex:none}
-  body.home .hero-inner{padding-top:170px}
+  body.home .site-header{padding:14px 0 20px;background:linear-gradient(180deg,rgba(8,16,12,.7),rgba(8,16,12,0))}
+  body.home .site-header .bar{flex-direction:column;align-items:flex-start;gap:12px}
+  body.home .nav{position:static;inset:auto;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:2px 16px;width:100%;padding:6px 14px;overflow:visible;white-space:normal;opacity:1;visibility:visible;transform:none;z-index:auto;background:rgba(8,16,12,.34);border:1px solid rgba(255,255,255,.2);border-radius:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  body.home .nav a.nl{font:700 .8rem/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#fff;padding:11px 0;opacity:1;transform:none;text-shadow:0 1px 8px rgba(0,0,0,.55);border-bottom:2px solid transparent}
+  body.home .nav a.nl[aria-current=page]{border-bottom-color:var(--gold)}
+  body.home .nav .btn{margin:4px 0 4px auto;padding:10px 16px;font-size:.76rem;opacity:1;transform:none;background:var(--gold);border-color:var(--gold);color:#14201a}
 }
 
 /* Readability */
@@ -426,3 +425,9 @@ body.home .burger{display:none}
 .grid .g[data-cap=""]::after{display:none}
 @media (min-width:1061px) and (max-width:1360px){.nav{gap:clamp(10px,1.2vw,18px)}.nav a.nl{font-size:.78rem;letter-spacing:.04em}.nav .btn{padding:10px 12px;font-size:.74rem;letter-spacing:.06em}.logo small{display:none}}
 @media (min-width:1361px){.nav{gap:20px}.nav a.nl{letter-spacing:.05em}}
+@media (max-width:1060px){body.home .hero-inner{padding-top:240px}}
+@media (max-width:420px){.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.facts>div{min-width:0}.facts b{font-size:1.15rem}.facts span{font-size:.8rem;line-height:1.35}}
+.vsplit{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+.vframe{justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 60px rgba(0,0,0,.4);background:#0c1511}
+.vframe video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.vsplit{grid-template-columns:minmax(0,1fr)}.vframe{width:min(100%,320px)}}
