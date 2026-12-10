@@ -178,4 +178,14 @@
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
 
-(function(){var v=document.querySelector('.vframe video');if(v&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}})();
+(function () {
+  var v = document.querySelector('.vframe video'); if (!v) return;
+  v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+  function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { e[0].isIntersecting ? go() : v.pause(); }, { threshold: 0.25 }).observe(v);
+  } else { go(); }
+  ['touchstart', 'click', 'scroll'].forEach(function (t) { window.addEventListener(t, function () { if (v.paused && v.getBoundingClientRect().top < innerHeight) go(); }, { once: true, passive: true }); });
+})();
